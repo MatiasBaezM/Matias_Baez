@@ -73,4 +73,36 @@ public class IncidenciaRepository {
         return null; // Retorna null si no se encuentra la incidencia
     }   
 
+
+        public boolean eliminar(int id) {
+        // Retorna true si se eliminó, false si no existía el id
+        return incidencias.removeIf(incidencia -> incidencia.getId() == id);
+    }
+
+    public IncidenciaModel actualizar(int id, IncidenciaModel datosNuevos) {
+        for (int i = 0; i < incidencias.size(); i++) {
+            if (incidencias.get(i).getId() == id) {
+                // Mantener el ID original pero actualizar el resto
+                datosNuevos.setId(id);
+                incidencias.set(i, datosNuevos);
+                return datosNuevos;
+            }
+        }
+        return null;
+    }
+
+    public List<IncidenciaModel> buscarPorPrioridad(int prioridad) {
+        List<IncidenciaModel> filtradas = new ArrayList<>();
+        for (IncidenciaModel i : incidencias) {
+            if (i.getNivelPrioridad() == prioridad) {
+                filtradas.add(i);
+            }
+        }
+        return filtradas;
+    }
+
+
+
+
+
 }
